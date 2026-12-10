@@ -105,19 +105,22 @@ Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini a
 
 ```mermaid
 flowchart TD
-    R["isi: Terkadang masa aktif member sudah habis tetapi ada "oknum" member yang masih tetap latihan"]
+    R["Terkadang masa aktif member sudah habis tetapi ada member yang masih tetap latihan saat jam ramai"]
     R --> A["1. Pendataan member dan riwayat paket"]
     R --> B["2. Pemantauan masa aktif keanggotaan"]
     R --> C["3. Pencatatan dan verifikasi check-in harian"]
     A --> A1["1.1 Catat identitas dan paket member baru"]
     A --> A2["1.2 Perbarui catatan saat bayar perpanjangan"]
     A1 --> A11["1.1.1 Simpan dan kelola data member secara terstruktur (FW1)"]
+    A2 --> A21["1.2.1 Catat tanggal perpanjangan paket baru"]
     B --> B1["2.1 Tentukan tanggal mulai dan tanggal berakhir paket"]
     B --> B2["2.2 Sampaikan informasi sisa masa aktif ke member"]
     B1 --> B11["2.1.1 Hitung dan tampilkan status masa aktif member (FW2)"]
+    B2 --> B21["2.2.1 Tandai member yang masa aktifnya sudah lewat"]
     C --> C1["3.1 Catat kedatangan member setiap hari latihan"]
     C --> C2["3.2 Layani antrean meja depan saat jam ramai"]
     C1 --> C11["3.1.1 Catat check-in harian dan cek status aktif member (FW3)"]
+    C2 --> C21["3.2.1 Proses check-in cepat tanpa cek manual lambat"]
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1

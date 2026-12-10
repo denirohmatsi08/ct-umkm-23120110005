@@ -141,31 +141,34 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<Data member>`
+## 5. Isianmu
 
-**Input:** `<'kodeMember` (teks), `panggilan` (teks), `tanggalMulai` (tanggal), `tanggalBerakhir` (tanggal), daftar member tersimpan.>`
-**Output:** `<Data member tersimpan dengan `statusAktif` awal (`Aktif` atau `Kedaluwarsa`), atau pesan galat jika input tidak valid atau `kodeMember` ganda.>`
+### FW1 · Data member
+
+**Input:** `kodeMember` (teks), `panggilan` (teks), `tanggalMulai` (tanggal), `tanggalBerakhir` (tanggal), daftar member tersimpan.
+**Output:** Data member tersimpan dengan `statusAktif` awal (`Aktif` atau `Kedaluwarsa`), atau pesan galat jika input tidak valid atau `kodeMember` ganda.
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["Baca kodeMember, panggilan, tanggalMulai, tanggalBerakhir"]
-    I --> D1{"kodeMember atau panggilan kosong?"}
-    D1 -- "Ya" --> E1["Tampilkan galat: Kode dan panggilan wajib diisi"]
-    E1 --> X(["Selesai"])
-    D1 -- "Tidak" --> D2{"tanggalBerakhir < tanggalMulai?"}
-    D2 -- "Ya" --> E2["Tampilkan galat: Tanggal berakhir tidak boleh sebelum tanggal mulai"]
-    E2 --> X
-    D2 -- "Tidak" --> D3{"kodeMember sudah terdaftar?"}
-    D3 -- "Ya" --> E3["Tampilkan galat: Kode member sudah dipakai"]
-    E3 --> X
-    D3 -- "Tidak" --> S1["Simpan data member baru dan tetapkan statusAktif awal"]
-    S1 --> O["Tampilkan konfirmasi member tersimpan"]
-    O --> X
+    StartFW1(["Mulai"]) --> InputFW1["Baca kodeMember, panggilan, tanggalMulai, tanggalBerakhir"]
+    InputFW1 --> CekKosong{"kodeMember atau panggilan kosong?"}
+    CekKosong -- "Ya" --> GalatKosong["Tampilkan galat: Kode dan panggilan wajib diisi"]
+    CekKosong -- "Tidak" --> CekTanggal{"tanggalBerakhir lebih awal dari tanggalMulai?"}
+    CekTanggal -- "Ya" --> GalatTanggal["Tampilkan galat: Tanggal berakhir tidak boleh sebelum tanggal mulai"]
+    CekTanggal -- "Tidak" --> CekDuplikat{"kodeMember sudah terdaftar?"}
+    CekDuplikat -- "Ya" --> GalatDuplikat["Tampilkan galat: Kode member sudah dipakai"]
+    CekDuplikat -- "Tidak" --> SimpanFW1["Simpan data member dan tetapkan statusAktif awal"]
+    SimpanFW1 --> SelesaiFW1(["Selesai"])
+    GalatKosong --> SelesaiFW1
+    GalatTanggal --> SelesaiFW1
+    GalatDuplikat --> SelesaiFW1
+```
 
 **Pseudocode**
 
+```text
 SIMPAN_DATA_MEMBER(kodeMember, panggilan, tanggalMulai, tanggalBerakhir, daftarMember)
   JIKA kodeMember kosong ATAU panggilan kosong MAKA
     KEMBALIKAN galat "Kode dan panggilan wajib diisi"
@@ -174,9 +177,10 @@ SIMPAN_DATA_MEMBER(kodeMember, panggilan, tanggalMulai, tanggalBerakhir, daftarM
   UNTUK SETIAP m DALAM daftarMember
     JIKA m.kodeMember = kodeMember MAKA
       KEMBALIKAN galat "Kode member sudah dipakai: " + kodeMember
-  statusAktif ← "Aktif"
+  statusAktif <- "Aktif"
   SIMPAN member(kodeMember, panggilan, tanggalMulai, tanggalBerakhir, statusAktif)
   KEMBALIKAN "Data member tersimpan"
+```
 
 **Kasus tepi**
 
@@ -191,21 +195,22 @@ SIMPAN_DATA_MEMBER(kodeMember, panggilan, tanggalMulai, tanggalBerakhir, daftarM
 `<Input: kodeMember (teks), tanggalMulai (tanggal), tanggalBerakhir (tanggal), tanggalAcuan (tanggal hari ini).Output: tanggalBerakhir dan statusAktif (Aktif atau Kedaluwarsa), atau pesan galat jika kodeMember tidak ditemukan.>`
 
 **Flowchart**
-
+```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["Baca kodeMember, tanggalMulai, tanggalBerakhir, tanggalAcuan"]
-    I --> D1{"Member dengan kodeMember ada?"}
-    D1 -- "Tidak" --> E1["Tampilkan galat: Member tidak ditemukan"]
-    E1 --> X(["Selesai"])
-    D1 -- "Ya" --> D2{"tanggalAcuan <= tanggalBerakhir?"}
-    D2 -- "Ya" --> A1["statusAktif ← Aktif"]
-    D2 -- "Tidak" --> A2["statusAktif ← Kedaluwarsa"]
-    A1 --> O["Perbarui statusAktif dan tampilkan tanggalBerakhir"]
-    A2 --> O
-    O --> X
+    StartFW2(["Mulai"]) --> InputFW2["Baca kodeMember, tanggalMulai, tanggalBerakhir, tanggalAcuan"]
+    InputFW2 --> CekMemberFW2{"Member dengan kodeMember ada?"}
+    CekMemberFW2 -- "Tidak" --> GalatMemberFW2["Tampilkan galat: Member tidak ditemukan"]
+    GalatMemberFW2 --> SelesaiFW2(["Selesai"])
+    CekMemberFW2 -- "Ya" --> CekMasaAktif{"tanggalAcuan masih dalam batas tanggalBerakhir?"}
+    CekMasaAktif -- "Ya" --> SetAktif["statusAktif menjadi Aktif"]
+    CekMasaAktif -- "Tidak" --> SetKedaluwarsa["statusAktif menjadi Kedaluwarsa"]
+    SetAktif --> TampilFW2["Perbarui statusAktif dan tampilkan tanggalBerakhir"]
+    SetKedaluwarsa --> TampilFW2
+    TampilFW2 --> SelesaiFW2
+```
 
 **Pseudocode**
-
+```text
 HITUNG_MASA_AKTIF(kodeMember, tanggalMulai, tanggalBerakhir, tanggalAcuan)
   JIKA kodeMember tidak ada di daftarMember MAKA
     KEMBALIKAN galat "Member tidak ditemukan"
@@ -215,6 +220,7 @@ HITUNG_MASA_AKTIF(kodeMember, tanggalMulai, tanggalBerakhir, tanggalAcuan)
     statusAktif ← "Kedaluwarsa"
   PERBARUI statusAktif PADA member dengan kodeMember
   KEMBALIKAN statusAktif, tanggalBerakhir
+```
 
 **Kasus tepi**
 
@@ -228,7 +234,7 @@ HITUNG_MASA_AKTIF(kodeMember, tanggalMulai, tanggalBerakhir, tanggalAcuan)
 `<Input: idCheckIn (teks), kodeMember (teks), tanggalCheckIn (tanggal), waktuCheckIn (teks).Output: Catatan check-in tersimpan beserta status Aktif atau peringatan Kedaluwarsa, atau pesan galat jika input tidak valid.>`
 
 **Flowchart**
-
+```mermaid
 flowchart TD
     S(["Mulai"]) --> I["Baca idCheckIn, kodeMember, tanggalCheckIn, waktuCheckIn"]
     I --> D1{"idCheckIn kosong atau waktuCheckIn kosong?"}
@@ -243,9 +249,10 @@ flowchart TD
     D3 -- "Tidak" --> O2["Tampilkan check-in tercatat dengan peringatan Kedaluwarsa"]
     O1 --> X
     O2 --> X
+```
 
 **Pseudocode**
-
+```text
 CATAT_CHECK_IN(idCheckIn, kodeMember, tanggalCheckIn, waktuCheckIn)
   JIKA idCheckIn kosong ATAU waktuCheckIn kosong MAKA
     KEMBALIKAN galat "ID check-in dan waktu wajib diisi"
@@ -256,7 +263,7 @@ CATAT_CHECK_IN(idCheckIn, kodeMember, tanggalCheckIn, waktuCheckIn)
     KEMBALIKAN "Check-in berhasil (Aktif)"
   SELAIN ITU
     KEMBALIKAN "Check-in tercatat (Peringatan: masa aktif Kedaluwarsa)"
-
+```
 
 **Kasus tepi**
 
@@ -271,9 +278,10 @@ CATAT_CHECK_IN(idCheckIn, kodeMember, tanggalCheckIn, waktuCheckIn)
 Input yang dicoba: `<idCheckIn = "CHK-012", kodeMember = "MBR-002", tanggalCheckIn = 2026-12-10, waktuCheckIn = "18:45", dengan data member MBR-002 memiliki tanggalBerakhir = 2026-12-07.>`
 
 | Langkah | `<kodeMember>` | `<tanggalCheckIn>` |  `<waktuCheckIn>` | `<statusAktif>` |
-|Cek input kosong|MBR-002|2026-12-10|18:45|-|
-|Cek member ada|MBR-002|2026-12-10|18:45|-|
-|Bandingkan tanggalCheckIn <= tanggalBerakhir|MBR-002|2026-12-10|18:45|Kedaluwarsa|
-|Simpan CHECK_IN (CHK-012)|MBR-002|2026-12-10|18:45|Kedaluwarsa|
+| Cek idCheckIn & waktuCheckIn kosong | `<MBR-002>` | `<2026-12-10>` |  `<18:45>` | `<->` |
+| Cek kodeMember di MEMBER | `<MBR-002>` | `<2026-12-10>` |  `<18:45>` | `<->` |
+| Ambil tanggalBerakhir & simpan CHECK_IN | `<MBR-002>` | `<2026-12-10>` |  `<18:45>` | `<->` |
+| Langkah | `<kodeMember>` | `<2026-12-10>` |  `<18:45>` | `<Kedaluwarsa>` |
 
-Output: `<"Check-in tercatat (Peringatan: masa aktif Kedaluwarsa)">`
+
+Output: "Check-in tercatat (Peringatan: masa aktif Kedaluwarsa)"
