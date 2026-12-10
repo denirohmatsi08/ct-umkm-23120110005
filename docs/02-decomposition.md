@@ -117,7 +117,8 @@ flowchart TD
     B1 --> B11["2.1.1 Hitung dan tampilkan status masa aktif member (FW2)"]
     C --> C1["3.1 Catat kedatangan member setiap hari latihan"]
     C --> C2["3.2 Layani antrean meja depan saat jam ramai"]
-    C1 --> C11["3.1.1 Catat check-in harian dan cek status aktif member (FW3)"] ```
+    C1 --> C11["3.1.1 Catat check-in harian dan cek status aktif member (FW3)"]
+```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
