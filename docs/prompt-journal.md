@@ -140,37 +140,101 @@ Output: `semua uji lulus`. Keempat uji mewakili hapus di tengah, hapus tiket ter
 
 ## 5. Isianmu
 
-Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
-
 ### Rekap
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
-| PAS | `<isi>` | `<isi>` | `<isi>` |
+| PTS | 5 | J02, J04, J05 | Decomposition, Pattern Recognition, Abstraction, Algorithm Design, Evaluation |
+| PAS | 0 | - | - |
 
 ### Fase PTS
 
-Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
+#### J01 · Penentuan identitas kasus dan rencana data lapangan
 
-#### J01 · `<isi: judul singkat>`
+**Tanggal:** 2026-12-10, minggu PTS
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
-
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** Menetapkan identitas kasus No. 35 (Gym / studio senam kecil), fitur wajib, dan rencana 3 narasumber di `README.md`.
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: Gemini) Susun isian README.md bagian 1, 2, 3, 5, dan 11 untuk kasus gym / studio senam kecil serta rencana narasumber tanpa data pribadi.
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** AI menyusun draf bagian `README.md` beserta rencana narasumber `N1` (pemilik/pengelola gym), `N2` (petugas front desk), dan `N3` (member aktif gym).
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** benar
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** Struktur isian sesuai dengan kasus No. 35 dan rencana narasumber sudah diarahkan tanpa mencantumkan data pribadi. Diterapkan pada file `README.md`.
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+**Pilar CT:** Decomposition
 
-### Fase PAS
+#### J02 · Pencatatan data lapangan wawancara 3 narasumber
 
-Entri setelah rilis `v-pts` ditulis di sini, dengan format yang sama.
+**Tanggal:** 2026-12-10, minggu PTS
+
+**Tujuan:** Menyusun catatan kejadian nyata dari `N1`, `N2`, dan `N3` beserta temuan awal di `docs/01-data-lapangan.md`.
+
+**Prompt:**
+
+> (tool AI: Gemini) bikinin sekalian aja deh. kalo ngecek mah dia dibuku. kalo perubahan aturan paling harga naik dari 80 jadi 90rb sebulan, kenapanya ya masalah ekonomi ae. kalo yang n2 itu pas lagi padet biasanya sore jam setengah 5 ampe malem mau tutup jam 10. kalo n3itu yaa bentukan bkti atau catatan bayar si ya kartu member, kalo yang member lupa si terakhir seminggu lalu, emang orangnya lupaan aja atau masalah ekonomi
+
+**Ringkasan jawaban AI:** AI mengubah fakta singkat tersebut menjadi 5 pertanyaan kejadian nyata dan kutipan langsung untuk `N1`, `N2`, dan `N3` serta 3 temuan awal (`TM1`–`TM3`).
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** AI menambahkan rincian waktu atau kronologi tambahan (seperti detail jam spesifik di beberapa jawaban lanjutan) yang tidak saya sebutkan langsung saat wawancara/mengingat kejadian. Jawaban yang benar harus tetap mengacu pada fakta nyata yang benar-benar terjadi: pencatatan di buku tulis dan kartu member fisik, kenaikan tarif dari Rp80.000 ke Rp90.000 karena faktor ekonomi, jam ramai sekitar pukul 16.30–22.00 WIB, serta kejadian member lupa tanggal habis paket sekitar seminggu lalu. Bukti pemeriksaan: pencocokan isi tiap pertanyaan/kutipan `N1`, `N2`, dan `N3` di `docs/01-data-lapangan.md` dengan fakta lapangan yang saya ingat. Koreksi diterapkan pada file `docs/01-data-lapangan.md`.
+
+**Pilar CT:** Pattern Recognition
+
+#### J03 · Dekomposisi pohon masalah kasus gym
+
+**Tanggal:** 2026-12-10, minggu PTS
+
+**Tujuan:** Memecah masalah masa aktif member tidak terpantau menjadi pohon masalah Mermaid di `docs/02-decomposition.md`.
+
+**Prompt:**
+
+> (tool AI: Gemini) Buatkan pohon masalah Mermaid untuk kasus Gym / studio senam kecil dengan 1 akar, 3 cabang tingkat 1, anak cabang hingga tingkat 3, penanda (FW1), (FW2), (FW3), dan tabel bukti dari `01-data-lapangan.md`.
+
+**Ringkasan jawaban AI:** AI membuat diagram `flowchart TD` dengan 1 akar yang menyebut pihak yang dirugikan dan waktu kejadian, 3 cabang tingkat 1, cabang hingga tingkat 3, label `(FW1)`–`(FW3)`, dan tabel bukti `N1`–`N3`.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Cabang pohon masalah dan penanda `FW1`–`FW3` sudah selaras dengan temuan di `docs/01-data-lapangan.md`. Diterapkan pada file `docs/02-decomposition.md`.
+
+**Pilar CT:** Decomposition
+
+#### J04 · Pola hitungan "x dari y", model data, dan abstraksi
+
+**Tanggal:** 2026-12-10, minggu PTS
+
+**Tujuan:** Menyusun pola dengan hitungan "x dari y", model data (`MEMBER` dan `CHECK_IN`), serta hal yang diabaikan di `docs/03-pattern-abstraction.md`.
+
+**Prompt:**
+
+> (tool AI: Gemini) Buat pola dengan hitungan "x dari y" dan bukti dari 01, model data entitas MEMBER dan CHECK_IN beserta atribut dan PK, serta daftar hal yang diabaikan untuk kasus gym.
+
+**Ringkasan jawaban AI:** AI menyusun 3 pola (`P1`–`P3`) dengan hitungan berbasis 3 narasumber, tabel atribut `MEMBER` dan `CHECK_IN` beserta PK dan pemakaiannya, serta 3 hal yang sengaja diabaikan.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** AI menghasilkan angka hitungan pola tanpa saya hitung ulang sendiri terlebih dahulu dari `docs/01-data-lapangan.md`, padahal aturan mewajibkan hitungan dicocokkan sendiri ke data `01`. Jawaban yang benar: setiap hitungan ("3 dari 3" pada `P1`, "2 dari 3" pada `P2`, dan "1 dari 3" pada `P3`) diperiksa ulang langsung pada blok `N1`, `N2`, dan `N3` di `docs/01-data-lapangan.md`. Bukti pemeriksaan: pengecekan ulang manual terhadap 3 narasumber (`N1`, `N2`, `N3`) di `docs/01-data-lapangan.md`. Koreksi diterapkan pada file `docs/03-pattern-abstraction.md`.
+
+**Pilar CT:** Evaluation
+
+#### J05 · Flowchart, pseudocode, kasus tepi, dan uji tangan FW3
+
+**Tanggal:** 2026-12-10, minggu PTS
+
+**Tujuan:** Merancang alur `FW1`–`FW3` dan uji tangan `FW3` di `docs/04-algorithm.md` dengan nama atribut yang sama persis dengan model data.
+
+**Prompt:**
+
+> (tool AI: Gemini) ini yang di fw 3 bagian uji tangan tabelnya make yang garis garis dah biar enak jarakinnya [...] | Langkah | `<variabel 1>` | `<variabel 2>` | yang begini maksud aing
+
+**Ringkasan jawaban AI:** AI membuat draf `FW1`–`FW3` lengkap dengan flowchart, pseudocode, kasus tepi, dan tabel uji tangan `FW3` yang awalnya memakai tabel garis ASCII lalu diubah ke format tabel Markdown polos.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Pada respons sebelumnya, AI sempat memberikan tabel bergaris ASCII (`+---+`) yang kurang cocok dengan gaya tabel Markdown standar di file template (`|---|---|`). Jawaban yang benar memakai tabel Markdown polos dengan nama atribut persis seperti di `03-pattern-abstraction.md` (`kodeMember`, `tanggalCheckIn`, `waktuCheckIn`, `statusAktif`, `idCheckIn`). Bukti pemeriksaan: penelusuran uji tangan `FW3` dengan input `idCheckIn = "CHK-012"`, `kodeMember = "MBR-002"`, `tanggalCheckIn = 2026-12-10`, `waktuCheckIn = "18:45"`, dan `tanggalBerakhir = 2026-12-07` menghasilkan status `Kedaluwarsa` dan output peringatan kedaluwarsa. Koreksi diterapkan pada file `docs/04-algorithm.md`.
+
+**Pilar CT:** Algorithm Design
