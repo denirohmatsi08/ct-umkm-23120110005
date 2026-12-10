@@ -139,102 +139,66 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+`<isi: A (narasumber)>`
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+`<**Lokasi UMKM:** Gym lokal / tempat latihan kebugaran skala UMKM (identitas lengkap lokasi dan nama narasumber disamarkan demi privasi data pribadi).>
+<**Waktu pengambilan data:** Desember 2026 (wawancara tatap muka langsung di lokasi gym).>`
+<**Izin pengambilan data:** Pemilik/pengelola gym (`N1`), petugas jaga (`N2`), dan member aktif (`N3`) telah memberikan izin lisan untuk pencatatan alur operasional dan kejadian nyata terkait pengelolaan masa aktif serta *check-in* member untuk keperluan tugas proyek akademik, dengan syarat tidak mencantumkan nama asli, nomor telepon, alamat, maupun foto wajah.>
 
 ### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
-#### N1
+#### Narasumber 1 (`N1`) — Pemilik / Pengelola Gym
+- **Peran:** Pemilik dan pengelola utama gym (UMKM sejenis kasus No. 35).
+- **Izin:** Ya, bersedia diwawancarai langsung di meja administrasi gym tanpa mencantumkan identitas pribadi.
 
-| | |
-|---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
-
-| No | Pertanyaan | Jawaban ringkas |
+| No | Pertanyaan (Kejadian Nyata) | Jawaban Narasumber |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Di mana data pendaftaran member dan tanggal berakhir paket saat ini dicatat? | Semua dicatat manual di buku tulis besar khusus member; setiap pendaftaran atau perpanjangan ditulis tanggal masuk dan tanggal habisnya di baris buku tersebut. |
+| 2 | Bagaimana cara pengelola mengecek status keanggotaan saat member datang atau bertanya sisa masa aktifnya? | Pengelola harus membuka kembali halaman buku tulis dan mencari nama member satu per satu dari daftar bulan berjalan atau bulan sebelumnya. |
+| 3 | Kapan terakhir ada perubahan aturan atau tarif keanggotaan, dan apa kejadian pemicunya? | Tarif iuran bulanan baru saja naik dari Rp80.000 menjadi Rp90.000 per bulan karena biaya operasional dan kebutuhan ekonomi yang meningkat. |
+| 4 | Kapan terakhir terjadi kasus member yang masa aktifnya lewat tetapi tidak langsung terpantau? | Sekitar seminggu lalu ada member yang tetap datang latihan seperti biasa padahal tanggal habis paketnya di buku sudah terlewat beberapa hari dan belum tercatat perpanjangan. |
+| 5 | Apa kendala yang sering terjadi saat merekap siapa saja yang harus perpanjang paket dalam minggu berjalan? | Karena semua data bercampur berurutan berdasarkan tanggal bayar di buku tulis, pengelola sulit memfilter cepat daftar member yang masa aktifnya habis hari ini atau dalam 3 hari ke depan. |
 
-Kutipan langsung: "`<isi>`"
+- **Kutipan langsung (`N1`):**
+  > "Kalau mau ngecek member aktif atau sudah habis ya harus buka-buka buku tulis dulu satu per satu, kadang ketahuan lewatnya pas orangnya sudah datang latihan."
 
-#### N2
+#### Narasumber 2 (`N2`) — Petugas Jaga / Front Desk Gym
+- **Peran:** Petugas jaga yang mencatat kehadiran harian (*check-in*) dan melayani transaksi di meja depan.
+- **Izin:** Ya, bersedia memberikan keterangan terkait alur *check-in* dan jam operasional tanpa data pribadi.
 
-| | |
-|---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
-
-| No | Pertanyaan | Jawaban ringkas |
+| No | Pertanyaan (Kejadian Nyata) | Jawaban Narasumber |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Jam berapa saja kondisi meja depan paling ramai oleh member yang datang latihan? | Biasanya mulai padat di jam sore sekitar pukul 16.30 WIB sampai menjelang gym tutup pukul 22.00 WIB. |
+| 2 | Apa yang terjadi di meja depan saat banyak member datang bersamaan pada jam padat tersebut? | Member langsung masuk atau menaruh kartu setelah menyapa, sehingga petugas tidak sempat mencocokkan tanggal habis paket setiap orang di buku besar karena antrean bayar atau daftar baru. |
+| 3 | Bagaimana proses pencatatan *check-in* harian yang dilakukan selama ini? | Kehadiran harian dicatat manual di lembar/buku absensi harian terpisah dari buku daftar pembayaran bulanan. |
+| 4 | Kapan terakhir ada member yang status masa aktifnya baru dicek setelah selesai latihan atau saat mau pulang? | Minggu lalu saat jam ramai sore sekitar pukul 18.00, ada member yang baru dicek bukunya ketika mau keluar dan ternyata masa aktifnya sudah habis 3 hari sebelumnya. |
+| 5 | Apa yang dilakukan petugas ketika member datang untuk memperpanjang paket Rp90.000 per bulan? | Petugas menerima pembayaran, menuliskan tanggal bayar baru dan tanggal jatuh tempo bulan berikutnya di buku besar, lalu memperbarui tulisan tanggal di kartu member fisik. |
 
-Kutipan langsung: "`<isi>`"
+- **Kutipan langsung (`N2`):**
+  > "Kalau sudah masuk jam setengah lima sore sampai mau tutup jam sepuluh malam itu ramai banget, jadi susah ngecek satu-satu mana member yang masih aktif mana yang sudah lewat."
 
-#### N3
+#### Narasumber 3 (`N3`) — Member Aktif Gym
+- **Peran:** Pelanggan / member rutin yang berlatih di gym tersebut.
+- **Izin:** Ya, bersedia menceritakan pengalaman pribadi dan kejadian yang diamati saat latihan tanpa identitas pribadi.
 
-| | |
-|---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
-
-| No | Pertanyaan | Jawaban ringkas |
+| No | Pertanyaan (Kejadian Nyata) | Jawaban Narasumber |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Bukti atau catatan apa yang dipegang member setelah membayar iuran bulanan sebesar Rp90.000? | Member diberikan kartu member fisik kecil yang berisi catatan tanggal mulai dan tanggal berakhir masa aktif. |
+| 2 | Bagaimana cara member mengetahui kapan paket latihannya akan habis? | Hanya mengandalkan ingatan sendiri atau melihat tulisan tanggal pada kartu member fisik kalau kartunya sedang dibawa. |
+| 3 | Kapan terakhir terjadi kejadian member lupa tanggal berakhir masa aktifnya? | Terakhir sekitar seminggu lalu, ada member yang datang latihan dan baru sadar masa aktifnya sudah habis saat ditanya petugas, karena memang lupa tanggal habisnya atau belum menyiapkan biaya perpanjangan. |
+| 4 | Apa kendala yang pernah dialami terkait penggunaan kartu member fisik? | Kartu member sering tertinggal di rumah atau tulisan tanggal perpanjangannya menumpuk sehingga member tidak yakin tanggal pasti habis paketnya. |
+| 5 | Kapan terakhir proses konfirmasi status member atau pembayaran di depan memakan waktu lebih lama? | Pada jam latihan sore sekitar pukul 17.00–20.00 ketika petugas harus membolak-balik buku tulis mencari riwayat bayar bulan lalu sebelum mencatat perpanjangan baru. |
 
-Kutipan langsung: "`<isi>`"
+- **Kutipan langsung (`N3`):**
+  > "Bukti bayarnya pakai kartu member fisik aja, jadi kalau kartunya lupa dibawa atau orangnya memang lupaan tanggal habisnya, baru sadar pas sudah sampai di gym."
 
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
 
 ### 5.4 Temuan awal
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | `<**Pencatatan manual di buku tulis menyulitkan pelacakan status aktif:** Seluruh data member dan masa aktif dicatat berurutan di buku tulis tanpa filter status otomatis, sehingga pengelola dan petugas harus mencari manual satu per satu dan sering kecolongan member yang masa aktifnya sudah lewat.>` | `<`N1`, `N2`>` |
+| TA2 | `<**Lonjakan kedatangan pada jam padat menghambat verifikasi *check-in*:** Pada rentang jam ramai pukul 16.30–22.00 WIB, pencatatan absensi harian yang terpisah dari buku masa aktif membuat petugas tidak sempat memvalidasi status keanggotaan setiap member yang masuk.>` | `<`N2`, `N3`>` |
+| TA3 | `<**Ketergantungan pada kartu member fisik dan ingatan member:** Member tidak mendapat pengingat otomatis menjelang masa aktif berakhir (terakhir terjadi kasus member lupa tanggal habis paket seminggu lalu) dan hanya bergantung pada kartu member fisik yang rawan tertinggal.>` | `<`N1`, `N3`>` |

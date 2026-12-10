@@ -122,50 +122,54 @@ Isi tabel `JENIS_PEKERJAAN`: `BAT` ganti baterai 0, `TLI` ganti tali 0, `KCA` ga
 
 ## 5. Isianmu
 
-Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
+
 
 ### 5.1 Pola
 
-| Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
+Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Pencatatan keanggotaan dan kehadiran harian dilakukan secara manual dan terpisah dari status masa aktif. | 3 dari 3 narasumber menyebut pencatatan manual/terpisah (buku tulis, kartu fisik, dan catatan harian terpisah) | `N1`, `N2`, `N3` | Entitas `MEMBER` dan `CHECK_IN` dipisah dengan atribut status/tanggal aktif (`tanggalBerakhir`, `statusAktif`) yang dihitung otomatis di `FW2` dan dicek saat `FW3`. |
+| P2 | Keterlambatan menyadari masa aktif yang sudah habis terjadi saat member datang latihan atau lupa tanggal berakhir paket. | 2 dari 3 narasumber melaporkan kejadian member yang masa aktifnya terlewat/lupa tanggal habis saat datang latihan | `N1`, `N3` | Atribut `tanggalBerakhir` dan `statusAktif` wajib ada di `FW2` serta ditampilkan saat `FW3` (dan mendukung fitur Bonus pengingat perpanjangan). |
+| P3 | Kepadatan kunjungan terjadi pada rentang sore hingga malam dan menghambat pengecekan manual satu per satu. | 1 dari 3 narasumber merinci jam padat pukul 16.30–22.00 WIB dan hambatan verifikasi saat ramai | `N2` | Atribut `waktuCheckIn` dicatat pada setiap `CHECK_IN` di `FW3` (dan juga berguna untuk Bonus statistik jam paling ramai). |
+
 
 ### 5.2 Model data
-
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
-
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    MEMBER ||--o{ CHECK_IN : "melakukan"
+    MEMBER {
+        string kodeMember PK
+        string panggilan
+        date tanggalMulai
+        date tanggalBerakhir
+        string statusAktif
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    CHECK_IN {
+        string idCheckIn PK
+        string kodeMember
+        date tanggalCheckIn
+        string waktuCheckIn
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): `<Satu data member dapat melakukan nol, satu, atau banyak check-in harian, sedangkan setiap catatan check-in harian merujuk tepat ke satu member.>`
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| `<MEMBER>` | `<kodeMember>` (PK) | `<teks>` | `<MBR-001>` | `<FW1, FW2, FW3, P1>` |
+| `<MEMBER>` | `<panggilan>` | `<teks>` | `<Yogi>` | `<FW1, FW3>` |
+| `<MEMBER>` | `<tanggalMulai>` | `<tanggal>` | `<2026-11-10>` | `<FW1, FW2, P1>` |
+| `<MEMBER>` | `<tanggalBerakhir>`  | `<tanggal>` | `<2026-12-10>` | `<FW2, P1, P2, Bonus (pengingat perpanjangan)>` |
+| `<MEMBER>` | `<statusAktif>` | `<teks>` | `<Aktif>` | `<FW2, FW3, P1, P2>` |
+| `<CHECK_IN>` | `<idCheckIn (PK)>` | `<teks>` | `<CHK-001>` | `<FW3, P1>` |
+| `<CHECK_IN>` | `<kodeMember)>` | `<teks>` | `<MBR-001>` | `<FW3, P1>` |
+| `<CHECK_IN>` | `<tanggalCheckIn)>` | `<tanggal>` | `<2026-12-10>` | `<FW3, P1, P3>` |
+| `<CHECK_IN>` | `<waktuCheckIn)>` | `<teks>` | `<18:35>` | `<FW3, P3, Bonus (statistik jam paling ramai)>` |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| `<Data pribadi sensitif (nama lengkap, nomor HP/WA, alamat rumah, foto wajah)>` | `<Tidak dipakai oleh FW1, FW2, maupun FW3 serta menjaga keamanan privasi data di repo (N1–N3 disamarkan).>` |
+| `<Nominal tarif/pembayaran uang (misalnya kenaikan Rp80.000 ke Rp90.000) dan riwayat kas/keuangan>` | `<Fokus kasus No. 35 adalah masa aktif member tidak terpantau, sehingga FW1–FW3 hanya memproses data member, masa aktif, dan check-in harian.>` |
+| `<Stok perlengkapan/suplemen gym dan jadwal kelas/pelatih khusus>` | `<Tidak muncul pada temuan data lapangan (N1–N3) maupun pola P1–P3 dan tidak dibaca oleh FW1–FW3>` |

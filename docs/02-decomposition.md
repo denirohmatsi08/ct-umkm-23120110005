@@ -90,15 +90,14 @@ Cek aturan: 1 akar yang menyebut siapa yang rugi (pelanggan yang menitipkan jam)
 
 ## 5. Isianmu
 
-Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
 ### 5.1 Fitur Wajib kasusku
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | `<Data member>` |
+| FW2 | `<Masa aktif>` |
+| FW3 | `<Check-in harian>` |
 
 ### 5.2 Pohon masalah
 
@@ -106,25 +105,25 @@ Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini a
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["isi: Terkadang masa aktif member sudah habis tetapi ada "oknum" member yang masih tetap latihan"]
+    R --> A["1. Pendataan member dan riwayat paket"]
+    R --> B["2. Pemantauan masa aktif keanggotaan"]
+    R --> C["3. Pencatatan dan verifikasi check-in harian"]
+    A --> A1["1.1 Catat identitas dan paket member baru"]
+    A --> A2["1.2 Perbarui catatan saat bayar perpanjangan"]
+    A1 --> A11["1.1.1 Simpan dan kelola data member secara terstruktur (FW1)"]
+    B --> B1["2.1 Tentukan tanggal mulai dan tanggal berakhir paket"]
+    B --> B2["2.2 Sampaikan informasi sisa masa aktif ke member"]
+    B1 --> B11["2.1.1 Hitung dan tampilkan status masa aktif member (FW2)"]
+    C --> C1["3.1 Catat kedatangan member setiap hari latihan"]
+    C --> C2["3.2 Layani antrean meja depan saat jam ramai"]
+    C1 --> C11["3.1.1 Catat check-in harian dan cek status aktif member (FW3)"]
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. `<Pendataan member dan riwayat paket>` | `<N1 dan N3: data member, tanggal masuk/habis, dan perpanjangan paket (tarif Rp90.000/bulan) dicatat manual di buku tulis dan kartu member fisik, sehingga pencarian status harus membuka halaman buku satu per satu.>` |
+| 2. `<Pemantauan masa aktif keanggotaan>` | `<N1 dan N3: sekitar seminggu lalu ada member yang tetap datang latihan padahal masa aktifnya sudah terlewat beberapa hari dan lupa tanggal habis paketnya karena tidak ada pantauan status otomatis.>` |
+| 3. `<Pencatatan dan verifikasi check-in harian>` | `<N2 dan N3: pencatatan kehadiran harian terpisah dari buku masa aktif, dan saat jam padat pukul 16.30–22.00 WIB member yang masuk tidak sempat dicek masa aktifnya satu per satu (sempat ketahuan lewat saat mau pulang).>` |

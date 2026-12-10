@@ -11,9 +11,9 @@ Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membuka
 
 | | |
 |---|---|
-| NIM | `<isi: NIM>` |
-| Nama panggilan (opsional) | `<isi: boleh dikosongkan>` |
-| Repo | `https://github.com/<isi: username>/ct-umkm-<isi: NIM>` |
+| NIM | `<23120110005>` |
+| Nama panggilan (opsional) | `<deni>` |
+| Repo | `https://github.com/<denirohmatsi08>/ct-umkm-<23120110005>` |
 
 ## 2. Kasus
 
@@ -21,24 +21,24 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 | | |
 |---|---|
-| Nomor kasus | `<isi: nomor>` |
-| Jenis UMKM | `<isi: jenis UMKM dari bank kasus>` |
-| Kelompok kasus | `<isi: misalnya Antrean & status order>` |
-| Masalah utama (bank kasus) | `<isi: salin persis>` |
-| Masalah utama (kalimatku) | `<isi: satu kalimat yang menyebut siapa yang rugi dan kapan masalah itu terjadi>` |
-| Tantangan Bonus | `<isi: salin dari bank kasus>` |
+| Nomor kasus | `<35>` |
+| Jenis UMKM | `<GYM>` |
+| Kelompok kasus | `<Member, tagihan & loyalitas>` |
+| Masalah utama (bank kasus) | `<Masa aktif member tidak terpantau>` |
+| Masalah utama (kalimatku) | `<Terkadang masa aktif member sudah habis tetapi ada "oknum" member yang masih tetap latihan>` |
+| Tantangan Bonus | `<Pengingat perpanjangan & statistik jam paling ramai>` |
 
 ## 3. Data lapangan: rencana dan realisasi
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `<isi: narasumber / transaksi>`
+Jalur yang saya pilih: `<narasumber>`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `<isi: misalnya pemilik usaha laundry dekat kampus>` | `<isi: UMKM sejenis kasus saya>` | `<isi: tatap muka, PTS−4>` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-| N3 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
+| N1 | `<Pemilik atau pengelola gym lokal>` | `<UMKM sejenis kasus saya (mengelola keanggotaan dan masa aktif member gym)>` | `<Wawancara tatap muka, minggu PTS>` | `<Belum, rencana diisi di docs/01-data-lapangan.md>` |
+| N2 | `<Petugas front desk / kasir gym>` | `<Mengalami langsung proses pencatatan masa aktif dan check-in harian member>` | `<Wawancara tatap muka atau chat, minggu PTS>` | `<Belum, rencana diisi di docs/01-data-lapangan.md>` |
+| N3 | `<Member aktif gym>` | `<Pelanggan yang merasakan dampak pengecekan masa aktif dan antrean check-in>` | `<Wawancara langsung di lokasi, minggu PTS>` | `<Belum, rencana diisi di docs/01-data-lapangan.md>` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
