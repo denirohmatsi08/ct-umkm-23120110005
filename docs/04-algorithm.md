@@ -273,15 +273,13 @@ CATAT_CHECK_IN(idCheckIn, kodeMember, tanggalCheckIn, waktuCheckIn)
 | K7 | `<kodeMember belum terdaftar saat check-in>` | `<Galat "Kode member tidak terdaftar"; check-in tidak disimpan>` | `<Integritas relasi MEMBER dan CHECK_IN>` |
 
 
-### Uji tangan: FW `<FW 3 (Check-in harian)>`
+**Uji tangan (FW3, Check-in harian):** Input yang dicoba, idCheckIn = ["CHK-012"], kodeMember = ["MBR-002"], tanggalCheckIn = [2026-12-10], waktuCheckIn = ["18:45"], tanggalBerakhir = [2026-12-07]`
 
-Input yang dicoba: `<idCheckIn = "CHK-012", kodeMember = "MBR-002", tanggalCheckIn = 2026-12-10, waktuCheckIn = "18:45", dengan data member MBR-002 memiliki tanggalBerakhir = 2026-12-07.>`
+| Langkah | `kodeMember` | `tanggalCheckIn` | `statusAktif` |
+|---|---|---|---|
+| Cek `idCheckIn` dan `waktuCheckIn` tidak kosong | `MBR-002` | `2026-12-10` |`-`|
+| Cek `kodeMember` ada di `MEMBER` | `MBR-002` |`2026-12-10` |`-` |
+| Ambil `tanggalBerakhir` (`2026-12-07`) dan simpan ke `CHECK_IN` | `MBR-002` | `2026-12-10` | `-` |
+| Bandingkan `tanggalCheckIn` <= `tanggalBerakhir` (2026-12-10 <= 2026-12-07 bernilai salah) | `MBR-002` | `2026-12-10` | `Kedaluwarsa` |
 
-| Langkah | `<kodeMember>` | `<tanggalCheckIn>` |  `<waktuCheckIn>` | `<statusAktif>` |
-| Cek idCheckIn & waktuCheckIn kosong | `<MBR-002>` | `<2026-12-10>` |  `<18:45>` | `<->` |
-| Cek kodeMember di MEMBER | `<MBR-002>` | `<2026-12-10>` |  `<18:45>` | `<->` |
-| Ambil tanggalBerakhir & simpan CHECK_IN | `<MBR-002>` | `<2026-12-10>` |  `<18:45>` | `<->` |
-| Langkah | `<kodeMember>` | `<2026-12-10>` |  `<18:45>` | `<Kedaluwarsa>` |
-
-
-Output: "Check-in tercatat (Peringatan: masa aktif Kedaluwarsa)"
+Output: `Check-in tercatat`= **(Peringatan: masa aktif Kedaluwarsa)**.
