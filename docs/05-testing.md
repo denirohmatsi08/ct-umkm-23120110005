@@ -53,16 +53,13 @@ Cek minimum: 6 kasus uji; 3 kasus tepi (U02, U03, U04); FW1 diuji di U01 dan U06
 
 ## 5. Isianmu
 
-Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
-
-**Lingkungan uji:** link live `<isi>` · perangkat dan browser `<isi>` · versi commit `<isi>`
+**Lingkungan uji:** link live `https://ct-umkm-23120110005.netlify.app` · HP Android, Chrome · versi commit `<hash-commit-pas>`
 
 | ID | Fitur | Langkah/Input | Hasil yang diharapkan | Hasil aktual | Lulus/Gagal | Tindak lanjut |
 |---|---|---|---|---|---|---|
-| U01 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U02 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U03 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U04 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U05 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-
-Kolom Tindak lanjut boleh kosong hanya untuk kasus yang Lulus.
+| U01 | FW1 | Buka form member. Isi `kodeMember`=`MBR-003`, `panggilan`=`Budi`, `tanggalMulai`=`2026-12-01`, `tanggalBerakhir`=`2026-12-31`. Klik **Simpan member**. | Data tersimpan dengan `statusAktif` = `Aktif`; muncul di daftar member | `MBR-003 · Budi · s/d 2026-12-31 · [Aktif]` muncul di daftar member | Lulus | |
+| U02 | FW1 (tepi) | Kosongkan `kodeMember`, isi `panggilan`=`Budi`, `tanggalMulai`=`2026-12-01`, `tanggalBerakhir`=`2026-12-31`. Klik **Simpan member** (K1). | Muncul galat `"Kode dan panggilan wajib diisi."`; data tidak tersimpan | Muncul status galat `"Kode dan panggilan wajib diisi."`; jumlah member tetap | Lulus | |
+| U03 | FW2 (tepi) | Di form cek masa aktif, isi `kodeMember`=`MBR-001` (`tanggalBerakhir`=`2026-12-31`), `tanggalAcuan`=`2026-12-31`. Klik **Cek status** (K4). | `statusAktif` tetap `Aktif` | Status tampil `Aktif (berakhir 2026-12-31)` | Lulus | |
+| U04 | FW2 (tepi) | Di form cek masa aktif, isi `kodeMember`=`MBR-002` (`tanggalBerakhir`=`2026-12-07`), `tanggalAcuan`=`2026-12-08`. Klik **Cek status** (K5). | `statusAktif` berubah menjadi `Kedaluwarsa` | Status berubah menjadi `Kedaluwarsa` di daftar dan status | Lulus | |
+| U05 | FW3 (tepi) | Di form check-in, isi `idCheckIn`=`CHK-012`, `kodeMember`=`MBR-002`, `tanggalCheckIn`=`2026-12-10`, `waktuCheckIn`=`18:45`. Klik **Catat check-in** (K6). | Check-in tercatat dengan peringatan masa aktif `Kedaluwarsa` | Tercatat di riwayat dengan status `Kedaluwarsa` dan pesan peringatan | Lulus | |
+| U06 | FW3 | Catat check-in `CHK-013` untuk `MBR-001`, lalu muat ulang halaman (`F5` / refresh) dan tutup–buka lagi browser. | `CHK-013` tetap ada di riwayat check-in; tidak hilang | `CHK-013` masih tampil setelah refresh dan buka ulang browser | Lulus | |
