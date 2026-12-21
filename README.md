@@ -46,9 +46,9 @@ Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (mi
 
 | | |
 |---|---|
-| Aplikasi live (Netlify) | `<isi saat PAS−6: https://nama-situs.netlify.app>` |
-| Video demo (maksimal 3 menit) | `<isi saat PAS−1: link YouTube unlisted atau Google Drive>` |
-| Timestamp video per FW | `<isi saat PAS−1: menit:detik saat setiap FW mulai tampil, misalnya FW1 0:10, FW2 0:45, FW3 1:30, Bonus 2:20>` |
+| Aplikasi live (Netlify) | `<isi saat PAS−6: https://beamish-gaufre-bc8588.netlify.app/>` |
+| Video demo (maksimal 3 menit) | `<https://youtu.be/SVngHX_kkSU>` |
+| Timestamp video per FW | `<isi saat PAS−1: menit:detik saat setiap FW mulai tampil, FW1 0:17, FW2 1:29, FW3 0:57, Bonus 2:20>` |
 | Rilis PTS | tag `v-pts` di menu **Releases** repo ini |
 | Rilis PAS | tag `v-pas` di menu **Releases** repo ini |
 
@@ -69,10 +69,9 @@ Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma
 
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** `<isi: butir pertama Fitur Wajib>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** `<isi: butir kedua>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW3** `<isi: butir ketiga>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **Bonus** `<isi: Tantangan Bonus, opsional>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [x] **FW1** Data member · Status: `Teruji` · Kasus uji: `U01, U02`
+- [x] **FW2** Masa aktif · Status: `Teruji` · Kasus uji: `U03, U04`
+- [x] **FW3** Check-in harian · Status: `Teruji` · Kasus uji: `U05, U06`uji: `(diisi PAS−2)`
 
 Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
 
@@ -208,12 +207,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `<Gemini, GitHub Copilot / asisten kode di VS Code>` |
+| Saya pakai untuk | `<Menyusun draf blueprint (PTS), menyesuaikan logika FW1–FW3 di index.html, js/storage.js, dan js/app.js, serta merapikan format tabel pengujian di docs/05-testing.md>` |
+| Tidak saya pakai untuk | `<Mengarang jawaban narasumber, memalsukan hasil uji live tanpa membuka situs, atau menggantikan pemahaman saat tanya jawab>` |
+| Jumlah entri journal / kesalahan AI ditemukan | `<8 entri / 4 kesalahan>` |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: `<Saya memahami alur kerja, struktur data di localStorage, dan logika FW1–FW3 pada repositori ini serta mampu menjelaskannya secara mandiri tanpa bantuan AI saat sesi tanya jawab.>`
 
 ## 12. Privasi
 
