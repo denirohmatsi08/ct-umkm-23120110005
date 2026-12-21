@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catatan</title>
-  <meta name="description" content="Aplikasi contoh starter: catatan yang tersimpan di browser, dengan ekspor dan impor JSON.">
+  <title>Gym / Studio Senam Kecil</title>
+  <meta name="description" content="Pendataan member, masa aktif, dan check-in harian gym/studio senam kecil.">
   <meta name="theme-color" content="#0f6657">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6657'/%3E%3Cpath d='M10 9h12M10 16h12M10 23h7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -12,47 +12,94 @@
 <body>
   <a class="skip-link" href="#main">Langsung ke isi</a>
 
-  <!-- GANTI: nama aplikasi dan kalimat pendek tentang kasusmu -->
   <header class="app-header">
     <div class="wrap header-inner">
       <span class="app-mark" aria-hidden="true"></span>
       <div>
-        <h1 class="app-title">Catatan</h1>
-        <p class="app-lead">Aplikasi contoh. Data tersimpan di browser ini.</p>
+        <h1 class="app-title">Gym / Studio Senam Kecil</h1>
+        <p class="app-lead">Kelola data member, cek masa aktif, dan catat check-in harian. Data tersimpan di browser ini.</p>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap layout">
-    <!-- FORMULIR: tambah dan ubah data -->
-    <section class="panel area-form" aria-labelledby="form-title">
-      <h2 id="form-title" class="panel-title">Tulis catatan</h2>
-      <form id="note-form" class="form" novalidate>
+    <!-- FW1 & FW2: Data member & masa aktif -->
+    <section class="panel area-form" aria-labelledby="member-form-title">
+      <h2 id="member-form-title" class="panel-title">FW1 · Data member</h2>
+      <form id="member-form" class="form" novalidate>
         <div class="field">
-          <label for="note-title">Judul</label>
-          <input id="note-title" name="title" type="text" maxlength="80" required
-                 autocomplete="off" aria-describedby="title-error">
-          <p id="title-error" class="field-error" hidden>Judul wajib diisi.</p>
+          <label for="kode-member">Kode member</label>
+          <input id="kode-member" name="kodeMember" type="text" maxlength="20" placeholder="MBR-001" required autocomplete="off">
         </div>
         <div class="field">
-          <label for="note-body">Isi <span class="optional">(boleh kosong)</span></label>
-          <textarea id="note-body" name="body" rows="4" maxlength="500"></textarea>
+          <label for="panggilan">Panggilan</label>
+          <input id="panggilan" name="panggilan" type="text" maxlength="60" placeholder="Rama" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tanggal-mulai">Tanggal mulai</label>
+          <input id="tanggal-mulai" name="tanggalMulai" type="date" required>
+        </div>
+        <div class="field">
+          <label for="tanggal-berakhir">Tanggal berakhir</label>
+          <input id="tanggal-berakhir" name="tanggalBerakhir" type="date" required>
         </div>
         <div class="form-actions">
-          <button id="submit-btn" class="btn btn-primary" type="submit">Simpan catatan</button>
-          <button id="cancel-btn" class="btn btn-secondary" type="button" hidden>Batal ubah</button>
+          <button id="save-member-btn" class="btn btn-primary" type="submit">Simpan member</button>
+        </div>
+      </form>
+
+      <hr>
+
+      <h2 class="panel-title">FW2 · Cek masa aktif</h2>
+      <form id="check-status-form" class="form" novalidate>
+        <div class="field">
+          <label for="status-kode-member">Kode member</label>
+          <input id="status-kode-member" name="statusKodeMember" type="text" maxlength="20" placeholder="MBR-001" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tanggal-acuan">Tanggal acuan</label>
+          <input id="tanggal-acuan" name="tanggalAcuan" type="date" required>
+        </div>
+        <div class="form-actions">
+          <button id="check-status-btn" class="btn btn-secondary" type="submit">Cek status</button>
         </div>
       </form>
     </section>
 
-    <!-- DAFTAR: hasil render dari state -->
-    <section class="panel area-list" aria-labelledby="list-title">
+    <!-- FW3: Check-in harian -->
+    <section class="panel area-list" aria-labelledby="checkin-title">
       <div class="panel-head">
-        <h2 id="list-title" class="panel-title" tabindex="-1">Daftar catatan</h2>
-        <span id="note-count" class="count"></span>
+        <h2 id="checkin-title" class="panel-title" tabindex="-1">FW3 · Check-in harian</h2>
+        <span id="checkin-count" class="count"></span>
       </div>
-      <ul id="note-list" class="note-list"></ul>
-      <p id="empty-state" class="empty" hidden>Belum ada catatan. Tulis yang pertama lewat formulir.</p>
+      <form id="checkin-form" class="form" novalidate>
+        <div class="field">
+          <label for="id-checkin">ID check-in</label>
+          <input id="id-checkin" name="idCheckIn" type="text" maxlength="20" placeholder="CHK-012" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="checkin-kode-member">Kode member</label>
+          <input id="checkin-kode-member" name="checkinKodeMember" type="text" maxlength="20" placeholder="MBR-002" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tanggal-checkin">Tanggal check-in</label>
+          <input id="tanggal-checkin" name="tanggalCheckIn" type="date" required>
+        </div>
+        <div class="field">
+          <label for="waktu-checkin">Waktu check-in</label>
+          <input id="waktu-checkin" name="waktuCheckIn" type="time" required>
+        </div>
+        <div class="form-actions">
+          <button id="save-checkin-btn" class="btn btn-primary" type="submit">Catat check-in</button>
+        </div>
+      </form>
+
+      <h3 class="panel-title">Daftar member</h3>
+      <ul id="member-list" class="note-list"></ul>
+
+      <h3 class="panel-title">Riwayat check-in</h3>
+      <ul id="checkin-list" class="note-list"></ul>
+      <p id="empty-state" class="empty" hidden>Belum ada data member atau check-in.</p>
     </section>
 
     <!-- DATA: cadangan dan pemulihan -->
@@ -69,7 +116,7 @@
   </main>
 
   <footer class="wrap app-footer">
-    <p>Starter proyek Computational Thinking. Ganti aplikasi contoh ini dengan aplikasi kasusmu.</p>
+    <p>Proyek Computational Thinking · Kasus 35: Gym / Studio Senam Kecil (FW1–FW3).</p>
   </footer>
 
   <p id="status" class="status" role="status" aria-live="polite"></p>
