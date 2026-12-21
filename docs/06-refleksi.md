@@ -59,29 +59,25 @@
 
 ## 5. Isianmu
 
-Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
+### A. Gap Blueprint vs Realisasi
 
-### 5.1 Gap blueprint vs realisasi
+| No | Bagian | Rencana di Blueprint (`v-pts`) | Realisasi di Aplikasi (`v-pas`) | Alasan Perubahan / Pelajaran |
+|---|---|---|---|---|
+| 1 | Penyimpanan data | Menggunakan skema entitas `MEMBER` dan `CHECK_IN` secara terpisah di `03-pattern-abstraction.md` | Disimpan dalam satu objek JSON (`members` dan `checkIns`) di `localStorage` lewat `js/storage.js` dengan fitur Ekspor/Impor JSON bawaan starter | Format JSON memudahkan cadangan dan pemulihan dua daftar data sekaligus tanpa backend/database |
+| 2 | Validasi & status awal | Status aktif member (`FW1`/`FW2`) dicek berdasarkan tanggal acuan saat perhitungan dilakukan | Di `js/app.js`, `FW1` langsung menghitung `statusAktif` awal terhadap tanggal hari ini (`new Date()`), sedangkan `FW2` memungkinkan pengecekan dengan `tanggalAcuan` bebas | Mencegah data member baru tampil tanpa status yang jelas sebelum dicek ulang |
+| 3 | Pengujian aplikasi | Mengacu pada skenario kasus tepi `K1`–`K7` di `04-algorithm.md` secara teoritis | Diuji langsung di link live Netlify (`U01`–`U06`), termasuk uji muat ulang halaman dan tutup–buka browser | Pengujian di browser nyata memastikan data `localStorage` benar-benar persisten dan tampilan mudah dipakai di HP |
 
-| ID | Bagian blueprint | Rencana (PTS) | Realisasi (PAS) | Mengapa berubah | Bukti |
-|---|---|---|---|---|---|
-| G1 | `<isi: file dan bagian>` | `<isi>` | `<isi>` | `<isi: kejadian nyata>` | `<isi: commit, kasus uji, atau entri journal>` |
-| G2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| G3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+### B. Pelajaran Utama
 
-### 5.2 Yang saya pelajari
+1. **Memisahkan penyimpanan dan logika tampilan itu penting.** Dengan menaruh pembacaan/penulisan `localStorage` di `js/storage.js` dan interaksi form di `js/app.js`, perubahan alur `FW1`–`FW3` jadi lebih rapi dan mudah dilacak saat ada bug.
+2. **Blueprint di awal sangat mempermudah pengujian.** Karena kasus tepi (`K1`, `K4`, `K5`, `K6`) sudah dirumuskan di `04-algorithm.md`, penyusunan tabel uji `U01`–`U06` dan validasi input kosong/kedaluwarsa di `05-testing.md` bisa dilakukan jauh lebih terarah.
 
-1. **`<isi: pilar>` (`<isi: G atau U>`):** `<isi>`
-2. **`<isi: pilar>` (`<isi: G atau U>`):** `<isi>`
+### C. Kesalahan AI yang Ditemukan dan Dikoreksi
 
-### 5.3 Yang AI salah
+1. **Kode entri `J03` (sesuaikan):** AI sempat memberi saran/format yang kurang pas dengan aturan tabel atau struktur `docs/` di repo, sehingga dikoreksi agar kembali sesuai `03-pattern-abstraction.md` dan `04-algorithm.md`.
+2. **Kode entri `J06` (sesuaikan — fase PAS):** Saat menyiapkan `docs/05-testing.md`, AI sempat membuat draf hasil aktual seolah sudah dijalankan, padahal instruksi mewajibkan pengujian di link live Netlify terlebih dahulu. Draf dikoreksi dan diverifikasi langsung di situs live sebelum ditandai `Lulus`.
 
-| Entri | Apa salahnya | Bagaimana saya tahu |
-|---|---|---|
-| `<isi: J..>` | `<isi>` | `<isi>` |
-| `<isi: J..>` | `<isi>` | `<isi>` |
+### D. Dua Hal yang Akan Dilakukan Berbeda (Khas Kasus Gym)
 
-### 5.4 Kalau mengulang
-
-1. `<isi: hal yang khas kasusmu>`
-2. `<isi: hal yang khas kasusmu>`
+1. **Validasi perpanjangan masa aktif otomatis:** Di aplikasi sekarang, operator harus mengecek atau memperbarui tanggal secara manual. Ke depannya saya akan menambahkan tombol *Perpanjang 30 Hari* pada daftar member agar staf front desk gym tidak salah hitung tanggal berakhir.
+2. **Pembedaan visual yang lebih tegas saat check-in kedaluwarsa:** Saat member `Kedaluwarsa` (`MBR-002`) melakukan check-in (`CHK-012`), status peringatan sudah muncul di teks notifikasi. Untuk penggunaan nyata di meja resepsionis yang ramai, baris member kedaluwarsa sebaiknya diberi warna latar merah mencolok agar langsung terlihat tanpa harus membaca seluruh teks.

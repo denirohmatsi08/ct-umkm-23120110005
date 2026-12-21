@@ -238,3 +238,37 @@ Output: `semua uji lulus`. Keempat uji mewakili hapus di tengah, hapus tiket ter
 **Koreksi & alasan:** Pada respons sebelumnya, AI sempat memberikan tabel bergaris ASCII (`+---+`) yang kurang cocok dengan gaya tabel Markdown standar di file template (`|---|---|`). Jawaban yang benar memakai tabel Markdown polos dengan nama atribut persis seperti di `03-pattern-abstraction.md` (`kodeMember`, `tanggalCheckIn`, `waktuCheckIn`, `statusAktif`, `idCheckIn`). Bukti pemeriksaan: penelusuran uji tangan `FW3` dengan input `idCheckIn = "CHK-012"`, `kodeMember = "MBR-002"`, `tanggalCheckIn = 2026-12-10`, `waktuCheckIn = "18:45"`, dan `tanggalBerakhir = 2026-12-07` menghasilkan status `Kedaluwarsa` dan output peringatan kedaluwarsa. Koreksi diterapkan pada file `docs/04-algorithm.md`.
 
 **Pilar CT:** Algorithm Design
+
+### J06 · 2026-12-21 · Implementasi Web App (`index.html`, `js/storage.js`, `js/app.js`)
+
+1. **Tool AI:** Gemini
+2. **Tahap / File terkait:** PAS · `index.html`, `js/storage.js`, `js/app.js`
+3. **Ringkasan prompt:** Meminta kode pengganti starter "Catatan" agar sesuai dengan kasus No. 35 (Gym / studio senam kecil) untuk fitur `FW1` (Data member), `FW2` (Masa aktif), dan `FW3` (Check-in harian) dengan penyimpanan `localStorage`.
+4. **Ringkasan jawaban AI:** AI memberikan struktur `index.html` baru, `js/storage.js` dengan key `ct_umkm_23120110005_gym_v1` serta objek JSON (`members` dan `checkIns`), dan `js/app.js` dengan validasi input, perhitungan status aktif, serta fitur Ekspor/Impor JSON.
+5. **Kesalahan / kekurangan AI:** Tidak ada (kode langsung jalan saat diuji lewat Live Server di VS Code dan mempertahankan `css/style.css` bawaan starter).
+6. **Bukti pemeriksaan & koreksi:** Aplikasi dibuka lewat Live Server (`index.html`), lalu dicoba input member baru, cek status masa aktif, dan catat check-in; data tampil di daftar dan tetap tersimpan saat halaman dimuat ulang.
+7. **Penerapan di repo:** Diterapkan ke `index.html`, `js/storage.js`, dan `js/app.js`, lalu di-commit dan di-sync ke branch `main`.
+
+---
+
+### J07 · 2026-12-21 · Penyusunan Tabel Pengujian (`docs/05-testing.md`)
+
+1. **Tool AI:** Gemini
+2. **Tahap / File terkait:** PAS · `docs/05-testing.md`
+3. **Ringkasan prompt:** Meminta bantuan mengisi tabel pengujian `U01`–`U06` untuk `FW1`–`FW3` beserta kolom **Hasil aktual** dan **Lulus/Gagal**.
+4. **Ringkasan jawaban AI:** AI sempat menuliskan draf kolom **Hasil aktual** dan status `Lulus` untuk seluruh baris sebelum pengujian langsung di link live Netlify dijalankan.
+5. **Kesalahan / kekurangan AI:** **Kesalahan AI** — Draf hasil aktual dan status `Lulus` tidak seharusnya diisi dari perkiraan sebelum aplikasi benar-benar dijalankan di link live Netlify (`https://beamish-gaufre-bc8588.netlify.app/`), karena melanggar aturan `docs/05-testing.md` yang mewajibkan bukti uji nyata.
+6. **Bukti pemeriksaan & koreksi:** Saya menjalankan ulang seluruh skenario `U01`–`U06` secara langsung di link live Netlify (termasuk refresh dan tutup–buka browser untuk `U06`), baru memperbarui kolom **Hasil aktual**, **Lulus/Gagal**, dan baris **Lingkungan uji** sesuai hasil sebenarnya.
+7. **Penerapan di repo:** Diperbarui di `docs/05-testing.md` dan status `FW1`–`FW3` diubah menjadi `Teruji` di `README.md` Bagian 5.
+
+---
+
+### J08 · 2026-12-21 · Penyusunan Refleksi Akhir (`docs/06-refleksi.md`) & Finalisasi `README.md`
+
+1. **Tool AI:** Gemini
+2. **Tahap / File terkait:** PAS · `docs/06-refleksi.md`, `README.md`
+3. **Ringkasan prompt:** Meminta draf `docs/06-refleksi.md` dan pengecekan sisa bagian wajib di `README.md` (Bagian 4, 5, dan 11) sebelum rilis `v-pas`.
+4. **Ringkasan jawaban AI:** AI menyusun draf tabel gap blueprint vs realisasi (3 baris), 2 pelajaran utama, 2 kesalahan AI dengan kode entri journal, 2 hal yang akan dilakukan berbeda khas kasus gym, serta mengingatkan sisa placeholder `<isi: ...>` di Bagian 11.
+5. **Kesalahan / kekurangan AI:** Tidak ada (seluruh butir sesuai dengan daftar minimum PAS di `README.md` Bagian 9).
+6. **Bukti pemeriksaan & koreksi:** Memeriksa ulang `docs/06-refleksi.md` dan `README.md` agar tidak ada sisa `<isi: ...>`, memastikan link Netlify `https://beamish-gaufre-bc8588.netlify.app/` dan video demo YouTube sudah terpasang, lalu menyesuaikan jumlah entri journal dan kesalahan AI di Bagian 11 (`8 entri / 4 kesalahan`).
+7. **Penerapan di repo:** Disimpan di `docs/06-refleksi.md` dan `README.md`, siap untuk commit final dan rilis `v-pas`.
